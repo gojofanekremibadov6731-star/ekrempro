@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="az">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,9 +15,20 @@
 }
 
 body {
-    background: #050505;
+    background: #030608;
     color: white;
     font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #003b4d 0%, transparent 65%);
+    opacity: 0.25;
+    z-index: -1;
 }
 
 nav {
@@ -25,130 +36,119 @@ nav {
     justify-content: space-between;
     align-items: center;
     padding: 25px 8%;
+    background: #05090c;
     border-bottom: 1px solid #00d9ff;
+    box-shadow: 0 0 20px #00d9ff44;
 }
 
 nav h2 {
-    font-size: 28px;
-}
-
-span {
     color: #00d9ff;
+    text-shadow: 0 0 15px #00d9ff;
+    letter-spacing: 3px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin-left: 20px;
+    margin: 10px;
+    transition: 0.3s;
 }
 
 nav a:hover {
     color: #00d9ff;
+    text-shadow: 0 0 15px #00d9ff;
 }
 
 header {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     text-align: center;
-    padding: 130px 20px;
-}
-
-.welcome {
-    color: #00d9ff;
-    letter-spacing: 5px;
+    padding: 30px;
 }
 
 header h1 {
-    font-size: 55px;
-    margin: 25px 0;
-}
-
-header h1 span {
-    text-shadow: 0 0 20px #00d9ff;
-}
-
-header h2 {
+    font-size: 75px;
     color: #00d9ff;
-    margin-bottom: 20px;
+    text-shadow: 0 0 10px #00d9ff, 0 0 35px #00d9ff;
+    letter-spacing: 8px;
 }
 
 header p {
-    line-height: 2;
+    margin-top: 20px;
+    color: #aaa;
+    font-size: 18px;
 }
 
-.btn {
-    display: inline-block;
+.terminal {
+    color: #00ff9d;
     margin-top: 30px;
-    padding: 13px 25px;
-    color: #00d9ff;
     border: 1px solid #00d9ff;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    background: #00d9ff;
-    color: black;
-    box-shadow: 0 0 25px #00d9ff;
+    padding: 20px;
+    box-shadow: 0 0 20px #00d9ff55;
+    background: #050a0d;
 }
 
 section {
-    padding: 70px 10%;
+    padding: 80px 10%;
     text-align: center;
-    border-top: 1px solid #151515;
 }
 
 section h2 {
     color: #00d9ff;
-    margin-bottom: 30px;
+    font-size: 32px;
+    margin-bottom: 35px;
+    text-shadow: 0 0 15px #00d9ff;
 }
 
-section p {
-    line-height: 2;
-    margin: 10px;
-}
-
-section h3 {
-    margin: 20px;
-}
-
-.skills {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.skills div {
+.card {
+    display: inline-block;
+    background: #071116;
     border: 1px solid #00d9ff;
-    padding: 25px 40px;
-    color: #00d9ff;
-    box-shadow: 0 0 10px #003b47;
+    padding: 30px;
+    margin: 12px;
+    min-width: 220px;
+    box-shadow: 0 0 12px #00d9ff33;
+    transition: 0.3s;
 }
 
-.skills div:hover {
-    background: #00d9ff;
-    color: black;
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px #00d9ff;
+}
+
+.card h3 {
+    color: #00d9ff;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #bbb;
+    line-height: 1.8;
 }
 
 footer {
     text-align: center;
-    padding: 30px;
+    padding: 35px;
     color: #00d9ff;
-    line-height: 2;
     border-top: 1px solid #00d9ff;
 }
 
-@media (max-width: 600px) {
+@media(max-width: 600px) {
     nav {
         flex-direction: column;
         gap: 20px;
     }
 
     nav a {
+        display: inline-block;
         margin: 5px;
     }
 
     header h1 {
-        font-size: 35px;
+        font-size: 42px;
     }
 }
 </style>
@@ -157,55 +157,68 @@ footer {
 <body>
 
 <nav>
-    <h2>EKREM<span>.</span></h2>
+    <h2>EKREM_</h2>
     <div>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+        <a href="#home">Ana səhifə</a>
+        <a href="#about">Haqqımda</a>
+        <a href="#roblox">Roblox</a>
+        <a href="#contact">Əlaqə</a>
     </div>
 </nav>
 
 <header id="home">
-    <p class="welcome">WELCOME TO MY WORLD</p>
-    <h1>HELLO, I'M <span>EKREM</span></h1>
-    <h2>Future Developer | Gələcəyin proqramçısı</h2>
-    <p>Building my future with code.</p>
-    <p>Kodlarla öz gələcəyimi qururam.</p>
-    <a class="btn" href="#about">DISCOVER MORE</a>
+    <h1>EKREM</h1>
+    <p>Şəxsi Portfolio Saytı</p>
+
+    <div class="terminal">
+        > Sistem başladı...<br>
+        > İstifadəçi: EKREM<br>
+        > Status: ONLINE_
+    </div>
 </header>
 
 <section id="about">
-    <h2>ABOUT ME | HAQQIMDA</h2>
-    <p>Hello! My name is Ekrem. I am from Azerbaijan.</p>
-    <p>Salam! Mənim adım Əkrəmdir. Azərbaycandanam.</p>
-    <p>I love programming, technology and creating websites.</p>
-    <p>Proqramlaşdırmanı və texnologiyanı sevirəm.</p>
-    <h3>🌍 Country: Azerbaijan 🇦🇿</h3>
-    <h3>💻 Role: Beginner Developer</h3>
+    <h2>HAQQIMDA</h2>
+
+    <div class="card">
+        <h3>Ad və soyad</h3>
+        <p>BURADA ÖZÜN YAZ</p>
+    </div>
+
+    <div class="card">
+        <h3>Ölkə</h3>
+        <p>Azərbaycan 🇦🇿</p>
+    </div>
+
+    <div class="card">
+        <h3>Haqqımda</h3>
+        <p>BURADA ÖZÜN HAQQINDA YAZ</p>
+    </div>
 </section>
 
-<section id="skills">
-    <h2>MY SKILLS | BACARIQLARIM</h2>
-    <div class="skills">
-        <div>HTML</div>
-        <div>CSS</div>
-        <div>Python</div>
-        <div>GitHub</div>
+<section id="roblox">
+    <h2>ROBLOX PROFİLİM</h2>
+
+    <div class="card">
+        <h3>Roblox istifadəçi adı</h3>
+        <p>BURADA ROBLOX ADINI YAZ</p>
     </div>
 </section>
 
 <section id="contact">
-    <h2>CONTACT | ƏLAQƏ</h2>
-    <p>Let's create something amazing!</p>
-    <p>Gəlin möhtəşəm layihələr yaradaq!</p>
-    <a class="btn" href="https://github.com/">MY GITHUB</a>
+    <h2>ƏLAQƏ</h2>
+
+    <div class="card">
+        <h3>GitHub</h3>
+        <p>BURADA GITHUB LİNKİNİ YAZ</p>
+    </div>
 </section>
 
 <footer>
-    <p>© 2026 EKREM | ALL RIGHTS RESERVED</p>
-    <p>CODE IS MY POWER ⚡</p>
+    EKREM © 2026
+    <p>Kodlar mənim gücümdür ⚡</p>
 </footer>
 
 </body>
 </html>
+
